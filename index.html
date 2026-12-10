@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAVA COIN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f8f4;
+  color:#183c2a;
+  padding:18px;
+  padding-bottom:95px;
+}
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+.logo{font-size:23px;font-weight:900;color:#159447}
+.avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:#d9f3e2;display:grid;place-items:center;
+  font-size:22px;
+}
+.balance{
+  background:linear-gradient(135deg,#159447,#087b37);
+  color:white;border-radius:22px;padding:25px;
+  margin-bottom:22px;box-shadow:0 8px 20px #15944725;
+}
+.balance small{opacity:.85}
+.amount{font-size:36px;font-weight:900;margin:12px 0}
+.coin{font-size:14px;opacity:.9}
+.section-title{font-size:19px;font-weight:800;margin:22px 0 13px}
+.grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.item{
+  background:white;border:1px solid #e5eee7;
+  border-radius:18px;padding:20px 12px;
+  min-height:115px;text-align:center;
+  box-shadow:0 4px 12px #00000005;
+  cursor:pointer;
+}
+.item:active{transform:scale(.97)}
+.emoji{font-size:29px;margin-bottom:10px}
+.item strong{font-size:14px}
+.item p{font-size:11px;color:#84948a;margin-top:6px}
+.nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:white;border-top:1px solid #e7eee8;
+  display:flex;justify-content:space-around;
+  padding:13px 5px calc(13px + env(safe-area-inset-bottom));
+}
+.nav button{
+  border:0;background:none;color:#718176;
+  font-size:11px;display:flex;flex-direction:column;
+  align-items:center;gap:5px;cursor:pointer;
+}
+.nav span{font-size:21px}
+.nav button.active{color:#159447;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+.panel{
+  background:white;border-radius:18px;padding:20px;
+  margin-top:15px;border:1px solid #e5eee7;
+}
+.action{
+  background:#159447;color:white;border:0;
+  padding:13px 18px;border-radius:12px;
+  margin-top:15px;font-weight:bold;width:100%;
+}
+input{
+  width:100%;padding:13px;border:1px solid #dce9df;
+  border-radius:10px;margin-top:12px;
+}
+.muted{color:#718176;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">🌿 JAVA COIN</div>
+  <div class="avatar">👤</div>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="balance">
+    <small>💰 Mening balansim</small>
+    <div class="amount" id="balance">0</div>
+    <div class="coin">JAVA COIN 🪙</div>
+  </div>
+
+  <div class="section-title">Asosiy bo‘limlar</div>
+  <div class="grid">
+    <div class="item" onclick="showPage('earn')">
+      <div class="emoji">🪙</div>
+      <strong>Coin ishlash</strong>
+      <p>Topshiriqlar</p>
+    </div>
+    <div class="item" onclick="showPage('channels')">
+      <div class="emoji">📢</div>
+      <strong>Kanallar</strong>
+      <p>Obuna topshiriqlari</p>
+    </div>
+    <div class="item" onclick="showPage('referral')">
+      <div class="emoji">👥</div>
+      <strong>Referal</strong>
+      <p>Do‘stlarni taklif qilish</p>
+    </div>
+    <div class="item" onclick="showPage('services')">
+      <div class="emoji">🛍</div>
+      <strong>Xizmatlar</strong>
+      <p>Xizmatlarni ko‘rish</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="earn">
+  <div class="section-title">🪙 Coin ishlash</div>
+  <div class="panel">
+    <h3>Topshiriqlar</h3>
+    <p class="muted">Bu yerda tasdiqlangan reklama va boshqa qonuniy topshiriqlar joylashtiriladi.</p>
+    <p class="muted">Hozircha topshiriqlar mavjud emas.</p>
+  </div>
+</section>
+
+<section class="page" id="channels">
+  <div class="section-title">📢 Kanal topshiriqlari</div>
+  <div class="panel">
+    <h3>Kanallarga obuna bo‘lish</h3>
+    <p class="muted">Admin tasdiqlagan kanallar shu yerda ko‘rsatiladi.</p>
+    <p class="muted">Hozircha kanallar mavjud emas.</p>
+  </div>
+</section>
+
+<section class="page" id="referral">
+  <div class="section-title">👥 Referal tizimi</div>
+  <div class="panel">
+    <h3>Do‘stlaringizni taklif qiling!</h3>
+    <p class="muted">Sizning shaxsiy taklif havolangiz:</p>
+    <input id="refLink" readonly placeholder="Bot ulanmaguncha havola tayyor emas">
+    <button class="action" onclick="copyReferral()">Havolani nusxalash</button>
+    <p class="muted" id="copyStatus"></p>
+  </div>
+</section>
+
+<section class="page" id="services">
+  <div class="section-title">🛍 Xizmatlar</div>
+  <div class="panel">
+    <h3>JAVA COIN xizmatlari</h3>
+    <p class="muted">Bu yerda platforma qoidalariga mos xizmatlar joylashtiriladi.</p>
+    <p class="muted">Hozircha xizmatlar mavjud emas.</p>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <div class="section-title">👤 Mening profilim</div>
+  <div class="panel">
+    <h3>JAVA COIN foydalanuvchisi</h3>
+    <p class="muted" id="userInfo">Telegram ma’lumotlari yuklanmoqda...</p>
+    <p class="muted">Balans: <strong id="profileBalance">0 COIN</strong></p>
+  </div>
+</section>
+</main>
+
+<nav class="nav">
+  <button class="active" onclick="showPage('home',this)"><span>🏠</span>Bosh sahifa</button>
+  <button onclick="showPage('earn',this)"><span>🪙</span>Coin</button>
+  <button onclick="showPage('referral',this)"><span>👥</span>Referal</button>
+  <button onclick="showPage('profile',this)"><span>👤</span>Profil</button>
+</nav>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){
+  tg.ready();
+  tg.expand();
+  const user=tg.initDataUnsafe?.user;
+  if(user){
+    document.getElementById('userInfo').textContent =
+      (user.first_name || '') + ' | ID: ' + user.id;
+  } else {
+    document.getElementById('userInfo').textContent =
+      'Telegram orqali ochilganda profil ma’lumotlari ko‘rinadi.';
+  }
+}
+
+function showPage(name,button){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  else {
+    const index={home:0,earn:1,referral:2,profile:3}[name];
+    document.querySelectorAll('.nav button')[index]?.classList.add('active');
+  }
+}
+
+function copyReferral(){
+  const value=document.getElementById('refLink').value;
+  if(!value){
+    document.getElementById('copyStatus').textContent='Havola hali botga ulanmagan.';
+    return;
+  }
+  navigator.clipboard.writeText(value);
+  document.getElementById('copyStatus').textContent='Nusxalandi!';
+}
+</script>
+</body>
+</html>
