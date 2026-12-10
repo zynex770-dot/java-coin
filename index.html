@@ -118,7 +118,12 @@ function showPage(name,button){
  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
  if(button)button.classList.add('active');
 }
-let sessionCoins=0,energy=100;const maxEnergy=100;\nfunction renderTapStats(){document.getElementById('sessionCoins').textContent=sessionCoins;document.getElementById('energyText').textContent=energy+' / '+maxEnergy;document.getElementById('energyFill').style.width=(energy/maxEnergy*100)+'%';document.getElementById('coinAmount').textContent=sessionCoins;}\nfunction tapCoin(event){if(energy<=0){if(tg&&tg.showAlert)tg.showAlert('Энергия закончилась. Немного подождите.');return;}energy--;sessionCoins++;renderTapStats();const coin=document.getElementById('tapCoin');coin.classList.remove('tap');void coin.offsetWidth;coin.classList.add('tap');setTimeout(()=>coin.classList.remove('tap'),130);const pop=document.createElement('span');pop.className='tap-pop';pop.textContent='+1';pop.style.left=(event.offsetX||coin.clientWidth/2)+'px';pop.style.top=(event.offsetY||coin.clientHeight/2)+'px';coin.appendChild(pop);setTimeout(()=>pop.remove(),700);}\nsetInterval(()=>{if(energy<maxEnergy){energy++;renderTapStats();}},3000);\nrenderTapStats();\nfunction notReady(action){
+let sessionCoins=0,energy=100;const maxEnergy=100;
+function renderTapStats(){document.getElementById('sessionCoins').textContent=sessionCoins;document.getElementById('energyText').textContent=energy+' / '+maxEnergy;document.getElementById('energyFill').style.width=(energy/maxEnergy*100)+'%';document.getElementById('coinAmount').textContent=sessionCoins;}
+function tapCoin(event){if(energy<=0){if(tg&&tg.showAlert)tg.showAlert('Энергия закончилась. Немного подождите.');return;}energy--;sessionCoins++;renderTapStats();const coin=document.getElementById('tapCoin');coin.classList.remove('tap');void coin.offsetWidth;coin.classList.add('tap');setTimeout(()=>coin.classList.remove('tap'),130);const pop=document.createElement('span');pop.className='tap-pop';pop.textContent='+1';pop.style.left=(event.offsetX||coin.clientWidth/2)+'px';pop.style.top=(event.offsetY||coin.clientHeight/2)+'px';coin.appendChild(pop);setTimeout(()=>pop.remove(),700);}
+setInterval(()=>{if(energy<maxEnergy){energy++;renderTapStats();}},3000);
+renderTapStats();
+function notReady(action){
  if(tg&&tg.showAlert)tg.showAlert(action+' hozircha ulanmagan.');
  else alert(action+' hozircha ulanmagan.');
 }
