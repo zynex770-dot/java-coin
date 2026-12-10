@@ -9,6 +9,7 @@ from telegram import (
     Update,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
+    WebAppInfo,
 )
 from telegram.ext import (
     Application,
@@ -18,6 +19,7 @@ from telegram.ext import (
 )
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
+WEB_APP_URL = "https://zynex770-dot.github.io/java-coin/"
 DB_NAME = "java_coin.db"
 
 logging.basicConfig(level=logging.INFO)
@@ -34,6 +36,7 @@ TEXTS = {
     "ru": {
         "welcome": "Добро пожаловать в JAVA COIN! 🪙",
         "menu": "Главное меню:",
+        "open_app": "🚀 Открыть JAVA COIN",
         "earn": "🪙 Заработать COIN",
         "channels": "📢 Подписка на каналы",
         "referral": "👥 Реферал",
@@ -51,6 +54,7 @@ TEXTS = {
     "uz": {
         "welcome": "JAVA COIN'га хуш келибсиз! 🪙",
         "menu": "Асосий меню:",
+        "open_app": "🚀 JAVA COIN'ни очиш",
         "earn": "🪙 COIN ишлаш",
         "channels": "📢 Каналга обуна",
         "referral": "👥 Реферал",
@@ -68,6 +72,7 @@ TEXTS = {
     "ky": {
         "welcome": "JAVA COIN'го кош келиңиз! 🪙",
         "menu": "Башкы меню:",
+        "open_app": "🚀 JAVA COIN ачуу",
         "earn": "🪙 COIN табуу",
         "channels": "📢 Каналга жазылуу",
         "referral": "👥 Реферал",
@@ -85,6 +90,7 @@ TEXTS = {
     "kk": {
         "welcome": "JAVA COIN-ге қош келдіңіз! 🪙",
         "menu": "Басты мәзір:",
+        "open_app": "🚀 JAVA COIN ашу",
         "earn": "🪙 COIN табу",
         "channels": "📢 Арнаға жазылу",
         "referral": "👥 Реферал",
@@ -102,6 +108,7 @@ TEXTS = {
     "en": {
         "welcome": "Welcome to JAVA COIN! 🪙",
         "menu": "Main menu:",
+        "open_app": "🚀 Open JAVA COIN",
         "earn": "🪙 Earn COIN",
         "channels": "📢 Subscribe to channels",
         "referral": "👥 Referral",
@@ -180,34 +187,12 @@ def language_keyboard():
 
 def main_keyboard(lang):
     t = TEXTS[lang]
-    return InlineKeyboardMarkup([
-        [
-            InlineKeyboardButton(
-                t["earn"], callback_data="earn"
-            )
-        ],
-        [
-            InlineKeyboardButton(
-                t["channels"], callback_data="channels"
-            )
-        ],
-        [
-            InlineKeyboardButton(
-                t["referral"], callback_data="referral"
-            )
-        ],
-        [
-            InlineKeyboardButton(
-                t["services"], callback_data="services"
-            )
-        ],
-        [
-            InlineKeyboardButton(
-                t["profile"], callback_data="profile"
-            )
-        ],
-    ])
-
+    return InlineKeyboardMarkup([[
+        InlineKeyboardButton(
+            t["open_app"],
+            web_app=WebAppInfo(url=WEB_APP_URL)
+        )
+    ]])
 
 def back_keyboard(lang):
     return InlineKeyboardMarkup([[
